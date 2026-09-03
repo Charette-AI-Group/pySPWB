@@ -105,6 +105,62 @@ jobs:
         if: runner.os == 'Windows'
         run: Compress-Archive -Path dist\SPWB -DestinationPath dist\${{ matrix.asset }}
 
+      # Windows gets the same bundle a second way. The zip is the portable
+      # copy - unzip it anywhere, run it from a memory stick, leave nothing
+      # behind - and the installer is for everyone else: a Start menu entry,
+      # an optional desktop shortcut, and a line in Add or Remove Programs
+      # so it can be taken off again without hunting for a folder. Neither
+      # is the lesser option; a measurement laptop is a real reason to want
+      # the portable one.
+      #
+      # The runner image already carries Inno Setup, but that is not a
+      # promise: images change, and a missing compiler should cost one
+      # choco install rather than a failed release.
+      - name: Ensure Inno Setup is available
+        if: runner.os == 'Windows'
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            Write-Output "Inno Setup is not on this image; installing it."
+            choco install innosetup --no-progress -y
+          }
+          else { Write-Output "Inno Setup is already here: $iscc" }
+
+      - name: Build the installer
+        if: runner.os == 'Windows'
+        run: python tools/build_installer.py
+
+      # Proof that it is an installer and not merely a file of about the
+      # right size: install it silently into a temporary directory, check
+      # SPWB.exe arrived, then let its own uninstaller take it away again.
+      # An installer that only reveals itself as broken on someone else's
+      # machine is exactly the failure --selftest exists to prevent for the
+      # bundle, and it deserves the same treatment.
+      - name: Verify the installer installs and uninstalls
+        if: runner.os == 'Windows'
+        run: |
+          $setup = Get-ChildItem dist\SPWBSetup-*.exe | Select-Object -First 1
+          $target = Join-Path $env:RUNNER_TEMP "spwbInstallCheck"
+          Write-Output "Installing $($setup.Name) into $target"
+          Start-Process -FilePath $setup.FullName `
+            -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$target" -Wait
+          if (-not (Test-Path "$target\SPWB.exe")) {
+            Write-Output "::error::SPWB.exe is not in $target after a silent install"
+            Get-ChildItem $target -ErrorAction SilentlyContinue | Select-Object -First 20
+            exit 1
+          }
+          $mb = [math]::Round((Get-ChildItem $target -Recurse | Measure-Object Length -Sum).Sum / 1MB)
+          Write-Output "Installed size: $mb MB"
+          $uninstaller = Get-ChildItem "$target\unins*.exe" | Select-Object -First 1
+          Start-Process -FilePath $uninstaller.FullName `
+            -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Start-Sleep -Seconds 5
+          if (Test-Path "$target\SPWB.exe") {
+            Write-Output "::error::SPWB.exe is still there after uninstalling"
+            exit 1
+          }
+          Write-Output "Installed and uninstalled cleanly."
+
       - name: Package (macOS)
         if: runner.os == 'macOS'
         run: ditto -c -k --keepParent "dist/SPWB.app" "dist/${{ matrix.asset }}"
@@ -113,7 +169,11 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.artifact }}
-          path: dist/${{ matrix.asset }}
+          # On Windows this collects the zip and the installer; on macOS the
+          # second pattern simply matches nothing.
+          path: |
+            dist/${{ matrix.asset }}
+            dist/SPWBSetup-*.exe
           if-no-files-found: error
 
       # Kept whether the run passed or failed: when the self-test fails,
@@ -164,11 +224,12 @@ jobs:
         run: |
           tag="${{ github.ref_name }}"
           find artifacts -name '*.zip' -exec mv {} . \;
+          find artifacts -name 'SPWBSetup-*.exe' -exec mv {} . \;
           # Unsigned downloads: a checksum is the only way for someone to
           # tell a real one from a tampered copy.
-          sha256sum SPWB-*.zip > SPWB-checksums.txt
+          sha256sum SPWB-*.zip SPWBSetup-*.exe > SPWB-checksums.txt
           cat SPWB-checksums.txt
-          files=(SPWB-*.zip SPWB-checksums.txt)
+          files=(SPWB-*.zip SPWBSetup-*.exe SPWB-checksums.txt)
           if gh release view "$tag" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload "$tag" "${files[@]}" --repo "${{ github.repository }}" --clobber
           else
