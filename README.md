@@ -42,7 +42,7 @@ for people who did not have LabVIEW.
 
 | | download | to run |
 |---|---|---|
-| **Windows** (64-bit) | `SPWBSetup-1.1.1.exe` — 67 MB | run it; Start menu entry and optional desktop shortcut |
+| **Windows** (64-bit) | `SPWBSetup-1.1.1.exe` — 62 MB | run it; Start menu entry and optional desktop shortcut |
 | **Windows**, portable | `SPWB-windows-x64.zip` — 95 MB | unzip, then `SPWB.exe` |
 | **macOS** (Apple Silicon) | `SPWB-macos-apple-silicon.zip` — 61 MB | unzip, then open `SPWB.app` |
 | **macOS** (Intel) | `SPWB-macos-intel.zip` — 68 MB | unzip, then open `SPWB.app` |
