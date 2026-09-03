@@ -42,7 +42,7 @@
           <a class="btn btnPrimary" href="#download">Download free</a>
           <a class="btn btnGhost" href="#docs">Read the manuals</a>
         </div>
-        <p class="fineprint">Version 1.1.0 &middot; Windows, macOS and Linux &middot; runs with or without
+        <p class="fineprint">Version 1.1.1 &middot; Windows, macOS and Linux &middot; runs with or without
           Python installed &middot; MIT licensed, no account, no telemetry</p>
       </div>
       <div>
@@ -189,9 +189,10 @@
             prerequisite of any kind: no Python to install, no packages, no administrator rights, no
             installer.</p>
           <ul>
-            <li>Unzip it and run it</li>
-            <li>Windows 64-bit, macOS on Apple Silicon and Intel</li>
-            <li>Nothing written outside the folder except your own settings</li>
+            <li>Windows: an <b>installer</b>, or a portable zip that registers nothing</li>
+            <li>macOS: unzip and open, on Apple Silicon and Intel</li>
+            <li>No administrator rights, on either</li>
+            <li>Nothing written outside the application's folder except your own settings</li>
           </ul>
           <div class="btnRow">
             <a class="btn btnPrimary" href="#download">See the downloads</a>
@@ -357,18 +358,21 @@
   <section class="band alt" id="download">
     <div class="wrap">
       <div class="bandHead">
-        <h2>Download pySPWB 1.1.0</h2>
+        <h2>Download pySPWB 1.1.1</h2>
         <p>Free. No account, no ads, no telemetry, and nothing to install alongside it.</p>
       </div>
 
       <div class="downloadGrid three">
         <div class="downloadCard">
           <span class="platform">Windows</span>
-          <h3>64-bit</h3>
-          <p><code>SPWB-windows-x64.zip</code>, <span class="size">about 95&nbsp;MB</span>. Unzip the folder
-            and run <code>SPWB.exe</code>.</p>
+          <h3>Installer</h3>
+          <p><code>SPWBSetup-1.1.1.exe</code>, <span class="size">about 67&nbsp;MB</span>. Run it: SPWB lands
+            in the Start menu, with a desktop shortcut if you want one, and can be removed again from Add or
+            Remove Programs. Installs for you alone, so it never asks for an administrator.</p>
           <a class="btn btnPrimary"
             href="https://github.com/Charette-AI-Group/pySPWB/releases/latest">Download for Windows</a>
+          <p class="fineprint">Or take <code>SPWB-windows-x64.zip</code> (95&nbsp;MB) for a portable copy
+            that registers nothing &mdash; unzip it and run <code>SPWB.exe</code>.</p>
         </div>
         <div class="downloadCard">
           <span class="platform">macOS</span>
@@ -389,8 +393,8 @@
       </div>
 
       <p class="fineprint">All three links open the same GitHub release page &mdash; scroll to
-        <strong>Assets</strong> and pick the file for your system. Keep the unzipped folder together: the
-        program needs the files beside it. On Linux, or in a notebook, use
+        <strong>Assets</strong> and pick the file for your system. With a zip, keep the unzipped folder
+        together: the program needs the files beside it. On Linux, or in a notebook, use
         <code>pip install spwb[gui]</code> instead.</p>
 
       <div class="note">
@@ -430,7 +434,7 @@
   <!-- ---------------------------------------------------------- footer -->
   <footer class="siteFooter">
     <div class="wrap">
-      <div>&copy; 2026 Charette AI Group &middot; pySPWB 1.1.0 &middot; MIT licensed</div>
+      <div>&copy; 2026 Charette AI Group &middot; pySPWB 1.1.1 &middot; MIT licensed</div>
       <div>
         <a href="https://github.com/Charette-AI-Group/pySPWB">Source</a> &middot;
         <a href="https://github.com/Charette-AI-Group/pySPWB/releases/latest">Releases</a> &middot;

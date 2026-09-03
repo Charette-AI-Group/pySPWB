@@ -31,31 +31,43 @@ pip install spwb[gui]     # the full application, then run:  spwb
 [**Download the application**](https://github.com/Charette-AI-Group/pySPWB/releases/latest)
 — it runs as it is, with nothing else to install.
 
-### Download the application — no Python, no installation
+### Download the application — no Python needed
 
 The desktop application is also published as a **standalone build**: the
-program, the Python it runs on and every library it needs, in one folder.
-There is **no prerequisite of any kind** — no Python to install, no
-packages, no admin rights, no installer. Unzip it and run it. It is the
-successor to the compiled builds the
+program, the Python it runs on and every library it needs, together. There
+is **no prerequisite of any kind** — no Python to install, no packages, no
+administrator rights. It is the successor to the compiled builds the
 [original LabVIEW SPWB](https://github.com/Charette-AI-Group/SPWB) shipped
 for people who did not have LabVIEW.
 
 | | download | to run |
 |---|---|---|
-| **Windows** (64-bit) | `SPWB-windows-x64.zip` — 94 MB | unzip, then `SPWB.exe` |
-| **macOS** (Apple Silicon) | `SPWB-macos-apple-silicon.zip` — 60 MB | unzip, then open `SPWB.app` |
+| **Windows** (64-bit) | `SPWBSetup-1.1.1.exe` — 67 MB | run it; Start menu entry and optional desktop shortcut |
+| **Windows**, portable | `SPWB-windows-x64.zip` — 95 MB | unzip, then `SPWB.exe` |
+| **macOS** (Apple Silicon) | `SPWB-macos-apple-silicon.zip` — 61 MB | unzip, then open `SPWB.app` |
 | **macOS** (Intel) | `SPWB-macos-intel.zip` — 68 MB | unzip, then open `SPWB.app` |
 
+On Windows, take the **installer** unless you have a reason not to: it puts
+SPWB in the Start menu, offers a desktop shortcut, and appears in *Add or
+Remove Programs* so it can be removed again later. It installs for you
+alone, so it never asks for an administrator, and uninstalling deliberately
+leaves your settings alone. The **portable** zip is the same application
+with nothing registered anywhere — the right choice for a measurement
+laptop, a memory stick, or a machine where you would rather not install
+anything.
+
 Get them from the [**latest release**](https://github.com/Charette-AI-Group/pySPWB/releases/latest).
-Unzip the whole folder and keep it together — the program needs the files
-beside it. Nothing is written outside the folder except your own settings.
-Each release also carries `SPWB-checksums.txt`.
+With a zip, keep the unzipped folder together — the program needs the files
+beside it. Either way, nothing is written outside the application's own
+folder except your settings. Each release also carries
+`SPWB-checksums.txt`.
 
 Every build is checked before it is published: it has to open all five
 analysis windows, write and re-read an HDF5 file, and return the right
 numbers for a spectrum and a transfer function, on the platform it was
-built for. A build that fails any of that is never released.
+built for. The Windows installer is additionally installed, inspected and
+uninstalled again on a clean machine. Anything that fails is never
+released.
 
 The builds are **not code-signed**, so the first launch needs one extra step:
 Windows SmartScreen shows *More info → Run anyway*, and macOS refuses until
