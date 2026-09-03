@@ -3,9 +3,13 @@
 [![tests](https://github.com/Charette-AI-Group/pySPWB/actions/workflows/tests.yml/badge.svg)](https://github.com/Charette-AI-Group/pySPWB/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/Charette-AI-Group/pySPWB/blob/main/LICENSE)
 [![python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
+[![website](https://img.shields.io/badge/website-pySPWB-0056b3.svg)](https://charette-ai-group.github.io/pySPWB/)
 
 A **DSP library and desktop application** for measurement work: spectra,
 transfer functions, coherence, spectrograms and adaptive filtering.
+
+📖 **[pySPWB website](https://charette-ai-group.github.io/pySPWB/)** — what it does and who it is for, with
+screenshots of all five analysis windows.
 
 It is two things, and you can use either without the other:
 
